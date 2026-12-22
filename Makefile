@@ -1,6 +1,7 @@
 CFLAGS ?= -std=c11 -Wall -Wextra -O3 -g
 SOLVER ?= solver.c
 PERF_EVENTS ?= -e cycles:u -e instructions:u
+PERF_REPEAT ?= 100
 
 INPUTS = build/inputs.bin
 TEXT_INPUTS = $(wildcard tests/inputs/*.txt)
@@ -16,8 +17,8 @@ test: build/test $(INPUTS)
 
 # Measures only if the test succeeds; "load" shows the costs of loading the inputs.
 bench: test build/bench
-	perf stat -r 100 $(PERF_EVENTS) ./build/bench load $(INPUTS) >/dev/null
-	perf stat -r 100 $(PERF_EVENTS) ./build/bench solve $(INPUTS) >/dev/null
+	perf stat -r $(PERF_REPEAT) $(PERF_EVENTS) ./build/bench load $(INPUTS) >/dev/null
+	perf stat -r $(PERF_REPEAT) $(PERF_EVENTS) ./build/bench solve $(INPUTS) >/dev/null
 
 build/test: $(SOLVER) tests/test.c tests/inputs.c $(CHECKS) $(HEADERS) | build
 	$(CC) $(CFLAGS) -I. $(filter %.c,$^) -o $@

@@ -38,7 +38,7 @@ make bench SOLVER=path/to/solver.c    # measure it with perf, only if the test s
 make clean
 ```
 
-`SOLVER` defaults to `solver.c` in the project root. `CFLAGS` and `PERF_EVENTS` can be overridden, for example `make bench CC=clang CFLAGS="-Wall -O3 -march=rocketlake"`.
+`SOLVER` defaults to `solver.c` in the project root. `CFLAGS`, `PERF_EVENTS` and `PERF_REPEAT` (number of perf runs, default 100) can be overridden, for example `make bench CC=clang CFLAGS="-Wall -O3 -march=rocketlake"`.
 
 `make test` prints `PASS` or `FAIL` with the reason for every input and returns a failure exit code if any input fails. The rules that are checked are described in [RULES.md](RULES.md).
 
