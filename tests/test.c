@@ -1,6 +1,7 @@
 #include "../model/solver.h"
-#include "rules.h"
-#include "score.h"
+#include "check_rules/rules.h"
+#include "check_rules/score.h"
+#include "inputs.h"
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -25,7 +26,21 @@ static void expect_valid_move(const char *test_name, const struct scrabble *inpu
     printf("PASS %s\n", test_name);
 }
 
-int main(void) {
+/**
+ * Solves every input of a binary inputs file and checks the move against the rules and its points.
+ * Usage: test <inputs file>
+ */
+int main(int argc, char *argv[]) {
+    if (argc != 2) {
+        fprintf(stderr, "Usage: %s <inputs file>\n", argv[0]);
+        return EXIT_FAILURE;
+    }
+
+    struct test_inputs inputs = load_inputs(argv[1]);
+    for (size_t i = 0; i < inputs.count; i++)
+        expect_valid_move(inputs.items[i].name, &inputs.items[i].scrabble);
+    free_inputs(&inputs);
+
     printf("%d failed\n", failure_count);
     return failure_count == 0 ? EXIT_SUCCESS : EXIT_FAILURE;
 }

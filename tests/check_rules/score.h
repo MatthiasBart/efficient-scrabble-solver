@@ -1,7 +1,7 @@
 #pragma once
 
-#include "../model/input.h"
-#include "../model/output.h"
+#include "../../model/input.h"
+#include "../../model/output.h"
 
 /**
  * Calculates the points of a move from its placements, output->points is ignored.

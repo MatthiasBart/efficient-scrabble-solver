@@ -2,7 +2,7 @@
 
 #include <stdbool.h>
 
-#include "../model/output.h"
+#include "../../model/output.h"
 
 #define BOARD_SIZE 15
 #define MAX_PLACEMENTS 7

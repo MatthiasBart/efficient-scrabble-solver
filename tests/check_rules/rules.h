@@ -1,7 +1,7 @@
 #pragma once
 
-#include "../model/input.h"
-#include "../model/output.h"
+#include "../../model/input.h"
+#include "../../model/output.h"
 
 /**
  * Checks the placements of a move against the rules of Scrabble, output->points is ignored.
