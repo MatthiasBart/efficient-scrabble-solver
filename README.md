@@ -30,6 +30,8 @@ The board is addressed as `squares[x][y]`, with `x` as the column and `y` as the
 
 ## Usage
 
+Create your solver in `solvers/` and test them by `make test SOLVER=<path>` or copy them to solver.c which is the default solver for make. For benchmarking use `make bench` which first benchmarks the loading of the binary input and then benchmarks the loading + solving. Therefore the differnce between these two measurements will be the `solve` overhead which is the measurement of interest.
+
 ```
 make test SOLVER=path/to/solver.c     # check the solver against the rules
 make bench SOLVER=path/to/solver.c    # measure it with perf, only if the test succeeds
